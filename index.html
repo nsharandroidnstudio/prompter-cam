@@ -133,8 +133,8 @@
 
   // ---------- Setup screen ----------
   const script = $('script');
-  const DEFAULT_SCRIPT = "[טקסט על המסך: ריסט חינם ב-Claude 🔄]\n\n[0:00–0:03 | הוק]\nשבוע שלם של Claude, בלי לשלם שקל נוסף. ככה עושים את זה.\n\n[0:03–0:08]\nנגמרה המכסה באמצע השבוע? רוב האנשים מחכים או משלמים על extra usage. יכול להיות שאתם לא צריכים.\n\n[0:08–0:18 | הקלטת מסך: Settings > Usage > Reset for free]\nנכנסים ל-Claude, הולכים ל-Settings ואז ל-Usage. אם יש לכם אזור שנקרא Limit resets, לוחצים Reset for free ומאשרים. המכסה חוזרת למלאה, וזה כולל גם את Claude Code.\n\n[0:18–0:25 | טקסט על המסך: לא קיים אצל כולם ⚠️]\nAnthropic נותנים את זה רק מדי פעם ורק בחלק מהתוכניות, אז לא תמיד זה יהיה שם. ויש קיצור: clau.de/reset.\n\n[0:25–0:30 | סיום]\nתיכנסו לבדוק עכשיו, ואם יש לכם, יש לו תאריך תפוגה. תשמרו את הסרטון ותשלחו לחבר שמשלם על Claude.";
-  script.value = store.get('script_v3', DEFAULT_SCRIPT);
+  const DEFAULT_SCRIPT = "[טקסט על המסך: Claude קורא לי את הוואטסאפ 💬]\n\n[0:00–0:03 | הוק]\nיש לכם 400 הודעות לא נקראות בוואטסאפ? תנו ל-AI לקרוא אותן במקומכם.\n\n[0:03–0:08]\nחיברתי את Claude לוואטסאפ שלי, ועכשיו אני פשוט שואל אותו.\n\n[0:08–0:22 | הקלטת מסך: שאלות ותשובות]\n\"מה פספסתי היום בקבוצת ההורים?\" ויש לי סיכום בשתי שורות.\n\"מה הכתובת שדני שלח לי בחודש שעבר?\" שנייה, וזה מולי.\n\"כמה האינסטלטור ביקש?\" מצא.\n\n[0:22–0:32 | טקסט על המסך: קוד פתוח וחינמי 🔓]\nזה כלי קוד פתוח וחינמי. ההודעות נשמרות אצלכם במחשב, ו-Claude רואה רק את מה ששאלתם עליו. במק זה עובד אפילו בלי לסרוק QR.\n\n[0:32–0:38 | סיום]\nרוצים את הלינק? כתבו \"וואטסאפ\" בתגובות.";
+  script.value = store.get('script_v4', DEFAULT_SCRIPT);
   $('size').value = S.size; $('speed').value = S.speed; $('speedLabel').textContent = S.speed;
 
   const countWords = () => {
@@ -142,7 +142,7 @@
     const mins = w / 150; // ~150 wpm speaking pace
     $('wordInfo').textContent = w ? `${w} words · about ${mins < 1 ? Math.max(1, Math.round(mins * 60)) + ' sec' : mins.toFixed(1) + ' min'} to read` : '0 words';
   };
-  script.addEventListener('input', () => { store.set('script_v3', script.value); countWords(); });
+  script.addEventListener('input', () => { store.set('script_v4', script.value); countWords(); });
   countWords();
 
   $('size').addEventListener('input', e => { S.size = +e.target.value; store.set('size', S.size); });
