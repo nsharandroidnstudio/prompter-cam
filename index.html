@@ -133,8 +133,8 @@
 
   // ---------- Setup screen ----------
   const script = $('script');
-  const DEFAULT_SCRIPT = "[טקסט על המסך: Claude קורא לי את הוואטסאפ 💬]\n\n[0:00–0:03 | הוק]\nיש לכם 400 הודעות לא נקראות בוואטסאפ? תנו ל-AI לקרוא אותן במקומכם.\n\n[0:03–0:08]\nחיברתי את Claude לוואטסאפ שלי, ועכשיו אני פשוט שואל אותו.\n\n[0:08–0:22 | הקלטת מסך: שאלות ותשובות]\n\"מה פספסתי היום בקבוצת ההורים?\" ויש לי סיכום בשתי שורות.\n\"מה הכתובת שדני שלח לי בחודש שעבר?\" שנייה, וזה מולי.\n\"כמה האינסטלטור ביקש?\" מצא.\n\n[0:22–0:32 | טקסט על המסך: קוד פתוח וחינמי 🔓]\nזה כלי קוד פתוח וחינמי. ההודעות נשמרות אצלכם במחשב, ו-Claude רואה רק את מה ששאלתם עליו. במק זה עובד אפילו בלי לסרוק QR.\n\n[0:32–0:38 | סיום]\nרוצים את הלינק? כתבו \"וואטסאפ\" בתגובות.";
-  script.value = store.get('script_v4', DEFAULT_SCRIPT);
+  const DEFAULT_SCRIPT = "[טקסט על המסך: חיברתי את Claude לוואטסאפ 🤯]\n\n[0:00–0:05 | הוק]\nלפני חודש מישהו שלח לי בוואטסאפ מספר של חשמלאי. אתמול הייתי צריך אותו, חיפשתי חצי שעה, וכלום.\n\n[0:05–0:12 | הקלטת מסך: השאלה והתשובה]\nאז חיברתי את Claude לוואטסאפ שלי. כתבתי לו \"תמצא לי את המספר של החשמלאי ששלחו לי\", ותוך שנייה הוא הביא לי את ההודעה, מי שלח אותה ומתי.\n\n[0:12–0:26 | הקלטת מסך: הסט-אפ]\nאיך עושים את זה? צריך מק עם וואטסאפ למחשב ועם Claude Desktop. מורידים מגיטהאב כלי חינמי בקוד פתוח, שקורא את הוואטסאפ שכבר שמור אצלכם במחשב. מוסיפים אותו להגדרות של Claude, ומאותו רגע אפשר לשאול אותו כל דבר על הצ'אטים שלכם.\n\n[0:26–0:32 | טקסט על המסך: בלי QR • רק קריאה 🔒]\nלא צריך לסרוק QR, ההודעות נשמרות אצלכם במחשב, והכלי רק קורא ואף פעם לא שולח.\n\n[0:32–0:37 | סיום]\nרוצים את הלינק ומדריך התקנה? כתבו \"וואטסאפ\" בתגובות.";
+  script.value = store.get('script_v5', DEFAULT_SCRIPT);
   $('size').value = S.size; $('speed').value = S.speed; $('speedLabel').textContent = S.speed;
 
   const countWords = () => {
@@ -142,7 +142,7 @@
     const mins = w / 150; // ~150 wpm speaking pace
     $('wordInfo').textContent = w ? `${w} words · about ${mins < 1 ? Math.max(1, Math.round(mins * 60)) + ' sec' : mins.toFixed(1) + ' min'} to read` : '0 words';
   };
-  script.addEventListener('input', () => { store.set('script_v4', script.value); countWords(); });
+  script.addEventListener('input', () => { store.set('script_v5', script.value); countWords(); });
   countWords();
 
   $('size').addEventListener('input', e => { S.size = +e.target.value; store.set('size', S.size); });
